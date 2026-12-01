@@ -1,0 +1,1 @@
+const {contextBridge}=require('electron');contextBridge.exposeInMainWorld('ecAudio',{platform:process.platform,version:'29.1.0'});
