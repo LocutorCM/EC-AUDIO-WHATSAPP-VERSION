@@ -1,0 +1,44 @@
+name: Build EC Audio for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "main.js"
+      - "preload.js"
+      - "package.json"
+      - "entitlements.mac.plist"
+      - ".github/workflows/build-macos.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build DMG
+        run: npm run build-mac
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: EC-Audio-29-macOS-DMG
+          path: dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
