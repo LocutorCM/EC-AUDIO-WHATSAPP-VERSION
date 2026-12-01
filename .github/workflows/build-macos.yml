@@ -10,6 +10,8 @@ on:
       - "preload.js"
       - "package.json"
       - "entitlements.mac.plist"
+      - "plugins/**"
+      - "README.md"
       - ".github/workflows/build-macos.yml"
 
 permissions:
